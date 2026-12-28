@@ -12,6 +12,21 @@ import {
 } from './geoUtils.js';
 
 const DATA = `${import.meta.env.BASE_URL}data`;
+
+// On the public site Snowflake writes the data gzipped (data/stations.json.gz, ~0.5 MB instead
+// of ~3.8 MB). S3 serves it as binary/octet-stream, so CloudFront does not compress it and the
+// browser unzips it here. Locally (npm run dev) public/data holds plain .json files.
+const DATA_SUFFIX = import.meta.env.PROD ? '.gz' : '';
+
+async function fetchJson(file) {
+  const r = await fetch(`${DATA}/${file}${DATA_SUFFIX}`, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`${file}: ${r.status}`);
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  const gzipped = bytes[0] === 0x1f && bytes[1] === 0x8b;   // gzip magic number
+  if (!gzipped) return JSON.parse(new TextDecoder().decode(bytes));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).json();
+}
 const TANK_LITRES = 50;
 const ADBLUE_LITRES = 10;
 const LIST_SIZE = 10;
@@ -72,11 +87,7 @@ export default function App() {
   const litres = product === 'adblue' ? ADBLUE_LITRES : TANK_LITRES;
 
   useEffect(() => {
-    const get = (f) => fetch(`${DATA}/${f}`, { cache: 'no-cache' }).then((r) => {
-      if (!r.ok) throw new Error(`${f}: ${r.status}`);
-      return r.json();
-    });
-    Promise.all([get('metadata.json'), get('stations.json')])
+    Promise.all([fetchJson('metadata.json'), fetchJson('stations.json')])
       .then(([m, s]) => { setMeta(m); setStations(s); })
       .catch((e) => setError(e.message));
   }, []);

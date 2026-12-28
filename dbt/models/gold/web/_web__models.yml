@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: web_stations_json
+    description: >
+      The stations.json document for the web app, as one row and one VARIANT column.
+      Snowflake writes it to S3 (data/stations.json) with GOLD.EXPORT_WEB_JSON().
+    columns:
+      - name: doc
+        description: "JSON array: one object per station on the latest day, with its prices."
+        data_tests: [not_null]
+
+  - name: web_metadata_json
+    description: >
+      The metadata.json document for the web app (date range, provinces, fuels),
+      as one row and one VARIANT column. Written to S3 as data/metadata.json.
+    columns:
+      - name: doc
+        description: "JSON object with exported_at, first_date, latest_date, stations, provinces and fuels."
+        data_tests: [not_null]
