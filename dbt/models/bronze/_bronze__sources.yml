@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Raw data loaded from S3 with COPY INTO (Snowflake task). Never modified."
+    database: fuel_prices
+    schema: bronze
+    tables:
+      - name: geoportal_station_prices
+        description: "Daily scrape of the Geoportal API, one JSON record per station in `raw`."
+        config:
+          loaded_at_field: _loaded_at
+          freshness:
+            warn_after: {count: 26, period: hour}
+            error_after: {count: 48, period: hour}
+        columns:
+          - name: raw
+            data_tests: [not_null]
+          - name: _source_file
+            data_tests: [not_null]
+
+      - name: provincial_petroleum_consumption
+        description: "Monthly petroleum product consumption per province (CSV, ; delimiter)."
+
+      - name: dgt_municipal_data
+        description: "DGT municipal data: population, drivers and vehicle fleet (CSV, 57 columns)."
+        columns:
+          - name: codigo_ine
+            data_tests: [not_null, unique]

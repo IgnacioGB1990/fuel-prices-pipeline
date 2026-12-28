@@ -1,0 +1,32 @@
+# This file tells "what" to build
+name: 'fuel_prices'
+version: '1.0.0'
+
+profile: 'fuel_prices'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # Time the Lambda scrape is scheduled (EventBridge, UTC).
+  # When a day has several scrapes, silver keeps the one closest to this time.
+  # 05:00 UTC = 06:00 Madrid in winter (checked in the Postgres lab, silver S2).
+  geoportal_scheduled_scrape_utc: '05:00:00'
+
+# Medallion architecture
+#   bronze : raw tables loaded by COPY INTO (Snowflake), declared as sources
+#   silver : cleaned, typed and deduplicated entities
+#   gold   : dimensions, facts and aggregates consumed by the app
+models:
+  fuel_prices:
+    silver:
+      +materialized: table
+      +schema: silver
+    gold:
+      +materialized: table
+      +schema: gold

@@ -1,0 +1,19 @@
+# dbt connection profile. Contains no secrets: every sensitive value comes
+# from environment variables, loaded from the project's .env file:
+#   uv run --env-file ../.env dbt <command>
+# Authentication: key pair (private key on disk, public key on the
+# Snowflake user). Not affected by MFA, works for scheduled runs.
+fuel_prices:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      authenticator: snowflake_jwt
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: TRANSFORMER
+      warehouse: FUEL_PRICES_WH
+      database: FUEL_PRICES
+      schema: DBT_DEV          # fallback for models without +schema
+      threads: 4

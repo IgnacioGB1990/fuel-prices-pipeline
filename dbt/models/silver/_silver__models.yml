@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: silver_station_prices_daily
+    description: >
+      Daily fuel prices per station: one row per station, fuel type and scrape day.
+      If the Lambda ran more than once on a day, only the scrape closest to the
+      scheduled time (var geoportal_scheduled_scrape_utc) is kept.
+      Timestamps in Europe/Madrid local time.
+      Cleaning and flags follow the bronze profiling (Postgres lab, steps 4.x).
+    columns:
+      - name: scrape_date
+        description: "Day of the scrape (Madrid local date). Incremental key."
+        data_tests: [not_null]
+      - name: station_id
+        description: "Geoportal station ID."
+        data_tests: [not_null]
+      - name: brand
+        description: "Station brand, trimmed. NULL when the source says '(SIN RÓTULO)'."
+      - name: postal_code
+        description: "Postal code, 5 digits."
+      - name: latitude
+        description: "Latitude. NULL when the source sends 0,0; fixed when lat/lon arrive swapped."
+      - name: longitude
+        description: "Longitude. NULL when the source sends 0,0; fixed when lat/lon arrive swapped."
+      - name: fuel_type
+        description: "Fuel slug, e.g. gasolina_95_e5, gasoleo_a."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['gasoleo_a', 'gasoleo_premium', 'gasoleo_b', 'gasolina_95_e5',
+                         'gasolina_95_e10', 'gasolina_98_e5', 'glp', 'adblue']
+      - name: price_eur_per_litre
+        description: "Price in EUR per litre."
+        data_tests: [not_null]
+      - name: price_updated_at
+        description: "When the station reported this price (Madrid local time)."
+        data_tests: [not_null]
+      - name: scraped_at
+        description: "When the scraper observed it (Madrid local time)."
+        data_tests: [not_null]
+      - name: scrapes_that_day
+        description: "Number of Lambda runs that day in bronze. > 1 means extra runs were discarded."
+      - name: province_code
+        description: "INE province code: first 2 digits of the postal code (01-52)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49', '50', '51', '52']
+      - name: tax_zone
+        description: "mainland_balearics, canary_islands or ceuta_melilla. Prices are compared within their zone."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['mainland_balearics', 'canary_islands', 'ceuta_melilla']
+      - name: fuel_category
+        description: "diesel, gasoline, lpg or additive."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['diesel', 'gasoline', 'lpg', 'additive']
+      - name: is_road_fuel
+        description: "FALSE for AdBlue (additive) and Gasoleo B (agricultural). Left out of price averages."
+        data_tests: [not_null]
+      - name: has_valid_coordinates
+        description: "TRUE when the station falls inside Spain (Canary Islands included)."
+        data_tests: [not_null]
+      - name: days_since_report
+        description: "Days between the station's report (price_updated_at) and the scrape."
+        data_tests: [not_null]
+      - name: is_stale
+        description: "TRUE when the price was reported more than 7 days before the scrape."
+      - name: median_price_zone
+        description: "Median price of the same fuel, day and tax zone."
+      - name: price_vs_median_pct
+        description: "Percentage difference from median_price_zone."
+      - name: is_price_outlier
+        description: "TRUE when the price is more than 25% from median_price_zone. Flagged, not removed."
+        data_tests: [not_null]
+
+  - name: silver_stations
+    description: >
+      One row per station ever seen, with its latest attributes (SCD type 1)
+      and when it was first and last seen in the daily prices.
+    columns:
+      - name: station_id
+        description: "Geoportal station ID."
+        data_tests: [not_null, unique]
+      - name: province_code
+        description: "INE province code (01-52)."
+        data_tests: [not_null]
+      - name: has_valid_coordinates
+        description: "FALSE when the station's latest coordinates are missing or outside Spain."
+        data_tests: [not_null]
+      - name: brand_group
+        description: "Company behind the sign: repsol (Repsol, Campsa, Petronor), moeve (Cepsa, Moeve) or other."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['repsol', 'moeve', 'other']
+      - name: first_seen
+        description: "First scrape day the station appears."
+        data_tests: [not_null]
+      - name: last_seen
+        description: "Last scrape day the station appears."
+        data_tests: [not_null]
+      - name: days_seen
+        description: "Number of scrape days the station appears."
+
+  - name: silver_price_changes
+    description: >
+      One row per real price change per station and fuel, with its validity
+      period (SCD Type 2). Based on price_updated_at (when the station reported
+      the price), not on the scrape date. Timestamps in Europe/Madrid local time.
+    columns:
+      - name: station_id
+        description: "Geoportal station ID."
+        data_tests: [not_null]
+      - name: fuel_type
+        description: "Fuel slug, e.g. gasolina_95_e5."
+        data_tests: [not_null]
+      - name: price
+        description: "Price in EUR per litre from valid_from."
+        data_tests: [not_null]
+      - name: previous_price
+        description: "Price before this change. NULL for the first known price."
+      - name: direction
+        description: "initial (first known price), up or down."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['initial', 'up', 'down']
+      - name: valid_from
+        description: "When this price started (reported by the station)."
+        data_tests: [not_null]
+      - name: valid_to
+        description: "When the next change started. NULL = still in force."
+      - name: is_current
+        description: "TRUE for the price in force today."
+      - name: detection_lag_hours
+        description: "Hours between the station reporting the price and the scraper first seeing it."
+      - name: is_suspicious
+        description: "TRUE for jumps above 15 %, usually source errors. Flagged, not removed."

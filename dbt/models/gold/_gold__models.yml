@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "One row per calendar day between the first and last scrape; has_data = FALSE marks days without a file."
+    columns:
+      - name: date
+        data_tests: [not_null, unique]
+
+  - name: dim_fuel
+    description: "One row per fuel with its category and whether it is a road fuel."
+    columns:
+      - name: fuel_type
+        data_tests: [not_null, unique]
+      - name: fuel_category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['diesel', 'gasoline', 'lpg', 'additive']
+
+  - name: dim_province
+    description: "One row per province (INE code) with a clean name, autonomous community and tax zone."
+    columns:
+      - name: province_code
+        data_tests: [not_null, unique]
+      - name: tax_zone
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['mainland_balearics', 'canary_islands', 'ceuta_melilla']
+
+  - name: dim_station
+    description: "One row per station ever seen, latest attributes and lifecycle_status."
+    columns:
+      - name: station_id
+        data_tests: [not_null, unique]
+      - name: lifecycle_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'intermittent', 'new', 'missing_recently', 'gone']
+      - name: brand_group
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['repsol', 'moeve', 'other']
+
+  - name: fact_fuel_prices_daily
+    description: "The fact: one row per day, station and fuel. Keys and measures only."
+    columns:
+      - name: date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date
+      - name: station_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_station')
+                field: station_id
+      - name: fuel_type
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_fuel')
+                field: fuel_type
+      - name: province_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_province')
+                field: province_code
+      - name: price_eur_per_litre
+        data_tests: [not_null]
+
+  - name: obt_fuel_prices_daily
+    description: "One Big Table: the fact joined with every dimension. The marts read from here."
+
+  - name: fact_current_prices
+    description: "Mart for the map: latest observed price per station and fuel. Filter on is_latest_day."
+    columns:
+      - name: station_id
+        data_tests: [not_null]
+      - name: fuel_type
+        data_tests: [not_null]
+
+  - name: agg_daily_prices_by_province
+    description: "Mart for the charts: median, average, min and max per day, province and road fuel, outliers left out."
+    columns:
+      - name: median_price
+        data_tests: [not_null]
+
+  - name: fact_station_reporting_compliance
+    description: "Mart for the CNMC angle: stations on the latest day whose freshest price is over 7 days old."
+    columns:
+      - name: station_id
+        data_tests: [not_null, unique]
