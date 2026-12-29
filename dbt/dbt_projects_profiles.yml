@@ -1,0 +1,19 @@
+# Profile for dbt Projects on Snowflake (EXECUTE DBT PROJECT in Snowflake).
+# Snowflake reads this file instead of profiles.yml; local dbt ignores it,
+# so `uv run --env-file ../.env dbt ...` on your computer keeps using profiles.yml.
+#
+# No secrets and no authentication: inside Snowflake dbt runs as the role
+# that owns the task (TRANSFORMER). account and user must exist as keys,
+# but their values are not used.
+fuel_prices:
+  target: prod
+  outputs:
+    prod:
+      type: snowflake
+      account: 'not needed'
+      user: 'not needed'
+      role: TRANSFORMER
+      warehouse: FUEL_PRICES_WH
+      database: FUEL_PRICES
+      schema: DBT_DEV          # fallback for models without +schema (same as local)
+      threads: 4
