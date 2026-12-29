@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fuel prices pipeline · documentation</title>
 <meta name="description" content="Step-by-step documentation of a fuel prices data pipeline: a PostgreSQL lab (bronze, silver, gold) and its production version on AWS S3, Snowflake, dbt and Vercel.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
   html, body { margin: 0; background: #0f0a1e; }
+  /* Same fonts as the page inside Claude: there neither Bricolage Grotesque nor
+     JetBrains Mono is loaded, so text falls back to the sans-serif font that Claude
+     provides and code to the system monospace (SF Mono on a Mac). Claude's own font
+     cannot be published here, so the sans-serif text uses the system UI font. */
+  #dash-root { --font-anthropic-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   .dash-skeleton { opacity: .45; }
 </style>
 </head>
