@@ -235,10 +235,7 @@ button.primary:disabled { background: #9cc3ef; cursor: default; }
 .legend-row { margin-top: 12px; font-size: 12px; }
 .legend-row b { color: var(--ink); }
 
-.start { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin: 18px 0 16px; }
-.start-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.start-actions button.primary { width: auto; padding: 10px 16px; }
-.start-actions .place-search { width: 260px; }
+.start-grid { margin-top: 18px; }   /* start screen: same gap under the header as the KPIs */
 .empty-hero { margin-top: 18px; padding: 32px; text-align: center; }
 
 .kpi.highlight { border-color: #b6d5f8; background: #f5f9fe; }

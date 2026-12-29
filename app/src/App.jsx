@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Filters, { GRADES, fuelFor } from './Filters.jsx';
 import StationMap from './StationMap.jsx';
 import TripMap from './TripMap.jsx';
-import PlaceSearch from './PlaceSearch.jsx';
 import PriceScatter from './PriceScatter.jsx';
 import { SELECTED, priceStanding } from './selection.js';
 import {
@@ -245,7 +244,6 @@ export default function App() {
   const selected = trip?.candidates.find((c) => c.s.id === selectedId) ?? null;
   const standing = selected ? priceStanding(trip.candidates, selected) : null;
   const toggleSelect = (id) => setSelectedId((cur) => (cur === id ? null : id));
-  const chooseOrigin = (p) => setOrigin({ ...p, label: p.name, source: 'search' });
 
   return (
     <div className="layout">
@@ -285,18 +283,8 @@ export default function App() {
 
         {userType === 'particular' && !origin && (
           <>
-            <div className="card start">
-              <div>
-                <h2>Empieza por tu ubicación</h2>
-                <p className="note">Te enseñamos las gasolineras más baratas a tu alrededor o en tu ruta, marcadas 1, 2 y 3.</p>
-              </div>
-              <div className="start-actions">
-                <button className="primary" onClick={locate} disabled={locating}>{locating ? 'Buscando…' : '◎ Usar mi ubicación'}</button>
-                <PlaceSearch places={places} placeholder="o busca tu calle o municipio" onSelect={chooseOrigin} />
-              </div>
-              {locateError && <small className="hint error">{locateError}</small>}
-            </div>
-            <main className="grid">
+            {/* Location is chosen only in the left panel (step 1): no duplicate box here */}
+            <main className="grid start-grid">
               <div className="card map-card">
                 <div className="card-head">
                   <h2>Todas las gasolineras de España · {fuelLabel}</h2>
