@@ -1,0 +1,9 @@
+test,failures
+unique day + station + fuel,0
+one file per day,0
+price not null,0
+price_updated_at not null,0
+fuel_type accepted values,0
+fuel_category not null,0
+province_code 01-52,0
+days_since_report >= 0,0

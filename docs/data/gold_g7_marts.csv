@@ -1,0 +1,5 @@
+view,rows
+fact_current_prices,41799
+agg_daily_prices_by_province,6375
+fact_station_reporting_compliance,11441
+stations not reporting (latest day),183

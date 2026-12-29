@@ -1,0 +1,9 @@
+test,failures
+fact rows = silver rows,0
+obt rows = fact rows,0
+fact station in dim_station,0
+fact fuel in dim_fuel,0
+fact province in dim_province,0
+fact date in dim_date,0
+dim_fuel one row per fuel,0
+current prices unique station + fuel,0

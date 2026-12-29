@@ -1,0 +1,9 @@
+fuel_type,fuel_name,fuel_category,is_road_fuel
+adblue,AdBlue,additive,false
+gasoleo_a,Gasoleo A,diesel,true
+gasoleo_b,Gasoleo B,diesel,false
+gasoleo_premium,Gasoleo Premium,diesel,true
+gasolina_95_e10,Gasolina 95 E10,gasoline,true
+gasolina_95_e5,Gasolina 95 E5,gasoline,true
+gasolina_98_e5,Gasolina 98 E5,gasoline,true
+glp,GLP,lpg,true

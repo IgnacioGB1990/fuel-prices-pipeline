@@ -1,0 +1,138 @@
+{
+ "estacion_ejemplo": {
+  "file": "estacion_9456.json",
+  "format": "json"
+ },
+ "gold_g1_dim_date": {
+  "file": "gold_g1_dim_date.csv",
+  "format": "csv"
+ },
+ "gold_g2_dim_fuel": {
+  "file": "gold_g2_dim_fuel.csv",
+  "format": "csv"
+ },
+ "gold_g3_dim_province": {
+  "file": "gold_g3_dim_province.csv",
+  "format": "csv"
+ },
+ "gold_g4_dim_station": {
+  "file": "gold_g4_dim_station.csv",
+  "format": "csv"
+ },
+ "gold_g4_lifecycle": {
+  "file": "gold_g4_lifecycle.csv",
+  "format": "csv"
+ },
+ "gold_g5_fact": {
+  "file": "gold_g5_fact_rows.csv",
+  "format": "csv"
+ },
+ "gold_g6_obt": {
+  "file": "gold_g6_obt_rows.csv",
+  "format": "csv"
+ },
+ "gold_g7_marts": {
+  "file": "gold_g7_marts.csv",
+  "format": "csv"
+ },
+ "gold_g8_tests": {
+  "file": "gold_g8_tests.csv",
+  "format": "csv"
+ },
+ "profiling_bad_coordinates": {
+  "file": "profiling_4_12b_bad_coordinates.json",
+  "format": "json"
+ },
+ "profiling_coordinates": {
+  "file": "profiling_4_12_coordinates.csv",
+  "format": "csv"
+ },
+ "profiling_date_formats": {
+  "file": "profiling_4_10_date_formats.csv",
+  "format": "csv"
+ },
+ "profiling_empty": {
+  "file": "profiling_4_3_empty.csv",
+  "format": "csv"
+ },
+ "profiling_freshness": {
+  "file": "profiling_4_11_freshness.csv",
+  "format": "csv"
+ },
+ "profiling_fuels": {
+  "file": "profiling_4_2_fuels.csv",
+  "format": "csv"
+ },
+ "profiling_fuels_latest": {
+  "file": "profiling_4_7c_fuels_latest.csv",
+  "format": "csv"
+ },
+ "profiling_missing_days": {
+  "file": "profiling_4_8_missing_days.json",
+  "format": "json"
+ },
+ "profiling_outliers": {
+  "file": "profiling_4_5b_outliers.csv",
+  "format": "csv"
+ },
+ "profiling_outliers_per_fuel": {
+  "file": "profiling_4_5b_outliers_per_fuel.csv",
+  "format": "csv"
+ },
+ "profiling_overview": {
+  "file": "profiling_4_1_overview.csv",
+  "format": "csv"
+ },
+ "profiling_postal_prefix": {
+  "file": "profiling_4_6b_postal_prefix.json",
+  "format": "json"
+ },
+ "profiling_price_format": {
+  "file": "profiling_4_4_price_format.csv",
+  "format": "csv"
+ },
+ "profiling_price_range": {
+  "file": "profiling_4_5_price_range.csv",
+  "format": "csv"
+ },
+ "profiling_provinces": {
+  "file": "profiling_4_6_provinces.csv",
+  "format": "csv"
+ },
+ "profiling_provinces_latest": {
+  "file": "profiling_4_7b_provinces_latest.json",
+  "format": "json"
+ },
+ "profiling_road_outliers": {
+  "file": "profiling_4_5c_road_outliers.json",
+  "format": "json"
+ },
+ "profiling_stations_per_file": {
+  "file": "profiling_4_7_stations_per_file.json",
+  "format": "json"
+ },
+ "silver_s1_check": {
+  "file": "silver_s1_check.json",
+  "format": "json"
+ },
+ "silver_s2_days": {
+  "file": "silver_s2_one_scrape_per_day.json",
+  "format": "json"
+ },
+ "silver_s3_flags": {
+  "file": "silver_s3_flags.csv",
+  "format": "csv"
+ },
+ "silver_s4_check": {
+  "file": "silver_s4_check.csv",
+  "format": "csv"
+ },
+ "silver_s5_tests": {
+  "file": "silver_s5_tests.csv",
+  "format": "csv"
+ },
+ "silver_s6_stations": {
+  "file": "silver_s6_stations.csv",
+  "format": "csv"
+ }
+}

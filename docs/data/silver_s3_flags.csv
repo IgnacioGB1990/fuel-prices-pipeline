@@ -1,0 +1,9 @@
+fuel_type,fuel_category,is_road_fuel,rows,outliers,stale,canary_rows
+gasoleo_a,diesel,true,11349,2,180,500
+gasolina_95_e5,gasoline,true,11004,11,164,501
+gasoleo_premium,diesel,true,5911,0,81,287
+gasolina_98_e5,gasoline,true,5524,8,65,454
+adblue,additive,false,2967,831,31,75
+gasoleo_b,diesel,false,2294,9,55,0
+glp,lpg,true,1006,3,7,31
+gasolina_95_e10,gasoline,true,29,0,1,0
