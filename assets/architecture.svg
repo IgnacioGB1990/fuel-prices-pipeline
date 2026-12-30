@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Architecture: Geoportal API to AWS Lambda and S3, Snowflake bronze silver gold with dbt, task graph, S3 web bucket and Vercel">
+<defs><linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1436"/><stop offset="1" stop-color="#110c24"/></linearGradient><radialGradient id="glow" cx=".15" cy="0" r="1"><stop offset="0" stop-color="#8a63f2" stop-opacity=".22"/><stop offset=".6" stop-color="#8a63f2" stop-opacity="0"/></radialGradient><marker id="arr-ffa657" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa657"/></marker><marker id="arr-ff9900" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff9900"/></marker><marker id="arr-5ec8f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5ec8f2"/></marker><marker id="arr-5fe3a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5fe3a1"/></marker><marker id="arr-cd8f52" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cd8f52"/></marker><marker id="arr-c9b8ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9b8ff"/></marker><marker id="arr-ff8a73" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8a73"/></marker><marker id="arr-ffd23f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd23f"/></marker><marker id="arr-d4d6e3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4d6e3"/></marker></defs>
+<rect width="1600" height="1000" rx="24" fill="#0f0a1e"/>
+<rect width="1600" height="1000" rx="24" fill="url(#glow)"/>
+<text x="48" y="62" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#c9b8ff" text-anchor="start" letter-spacing="0.6" opacity="1">fuel_prices · architecture</text>
+<text x="48" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">From the Ministry’s API to a public map, every day</text>
+<text x="48" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">≈12,000 Spanish petrol stations · medallion layers in Snowflake · dbt with tests · no server of my own</text>
+<rect x="40" y="172" width="360" height="470" rx="18" fill="url(#plate)" stroke="#ff9900" stroke-opacity=".35" stroke-width="1.2"/>
+<circle cx="64" cy="200" r="6" fill="#ff9900"/>
+<text x="78" y="205" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ff9900" text-anchor="start" letter-spacing="0.5" opacity="1">AWS · ingestion</text>
+<text x="380" y="205" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="end" letter-spacing="0" opacity="1">eu-west-3</text>
+<rect x="430" y="172" width="740" height="470" rx="18" fill="url(#plate)" stroke="#5ec8f2" stroke-opacity=".35" stroke-width="1.2"/>
+<circle cx="454" cy="200" r="6" fill="#5ec8f2"/>
+<text x="468" y="205" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#5ec8f2" text-anchor="start" letter-spacing="0.5" opacity="1">SNOWFLAKE · FUEL_PRICES</text>
+<text x="1150" y="205" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="end" letter-spacing="0" opacity="1">warehouse X-Small</text>
+<rect x="1200" y="172" width="360" height="470" rx="18" fill="url(#plate)" stroke="#5fe3a1" stroke-opacity=".35" stroke-width="1.2"/>
+<circle cx="1224" cy="200" r="6" fill="#5fe3a1"/>
+<text x="1238" y="205" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#5fe3a1" text-anchor="start" letter-spacing="0.5" opacity="1">SERVING</text>
+<text x="1540" y="205" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="end" letter-spacing="0" opacity="1">public</text>
+<rect x="64" y="222" width="312" height="96" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="64" y="222" width="4" height="96" rx="2" fill="#c9b8ff"/>
+<text x="82" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">Geoportal API</text>
+<text x="82" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">Ministry · daily prices</text>
+<text x="82" y="293" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">of every station in Spain</text>
+<rect x="64" y="368" width="312" height="96" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="64" y="368" width="4" height="96" rx="2" fill="#ff9900"/>
+<text x="82" y="396" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">AWS Lambda</text>
+<rect x="311.0" y="380" width="53.0" height="22" rx="11" fill="#ff9900" fill-opacity=".14" stroke="#ff9900" stroke-opacity=".55"/>
+<text x="337.5" y="395" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#ff9900" text-anchor="middle" letter-spacing="0" opacity="1">06:00</text>
+<text x="82" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">daily-web-scraper-gas-stations</text>
+<text x="82" y="439" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">EventBridge · 05:00 UTC</text>
+<rect x="64" y="514" width="312" height="104" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="64" y="514" width="4" height="104" rx="2" fill="#ff9900"/>
+<text x="82" y="542" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">S3 data lake</text>
+<text x="82" y="566" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">igb-fuel-prices-datalake/raw/</text>
+<text x="82" y="585" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">one JSON per day · private</text>
+<path d="M220,318 L220,366" fill="none" stroke="#c9b8ff" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-c9b8ff)"/>
+<text x="258" y="346" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#c9b8ff" text-anchor="middle" letter-spacing="0" opacity="1">HTTPS</text>
+<path d="M220,464 L220,512" fill="none" stroke="#ff9900" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-ff9900)"/>
+<text x="248" y="492" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#ff9900" text-anchor="middle" letter-spacing="0" opacity="1">PUT</text>
+<rect x="456" y="222" width="216" height="126" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="456" y="222" width="4" height="126" rx="2" fill="#cd8f52"/>
+<text x="474" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">BRONZE</text>
+<text x="474" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">raw VARIANT +</text>
+<text x="474" y="293" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">file · row · loaded_at</text>
+<text x="474" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">COPY INTO · stage</text>
+<rect x="696" y="222" width="216" height="126" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="696" y="222" width="4" height="126" rx="2" fill="#d4d6e3"/>
+<text x="714" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">SILVER</text>
+<text x="714" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">price per station ×</text>
+<text x="714" y="293" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">fuel × day · 1 scrape</text>
+<text x="714" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">incremental · rules</text>
+<rect x="936" y="222" width="210" height="126" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="936" y="222" width="4" height="126" rx="2" fill="#ffd23f"/>
+<text x="954" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">GOLD</text>
+<text x="954" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">star schema · OBT</text>
+<text x="954" y="293" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">marts · web JSON</text>
+<text x="954" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">tests on every key</text>
+<path d="M672,292 L694,292" fill="none" stroke="#d4d6e3" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-d4d6e3)"/>
+<path d="M912,292 L934,292" fill="none" stroke="#ffd23f" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-ffd23f)"/>
+<path d="M700,356 L700,366 L1142,366 L1142,356" fill="none" stroke="#8a63f2" stroke-width="1.6"/>
+<rect x="842" y="354" width="160" height="26" rx="13" fill="#0f0a1e"/>
+<rect x="842" y="354" width="160" height="26" rx="13" fill="#c9b8ff" fill-opacity=".12" stroke="#c9b8ff" stroke-opacity=".6"/>
+<text x="922.0" y="371.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#c9b8ff" text-anchor="middle" letter-spacing="0" opacity="1">dbt · models + tests</text>
+<path d="M376,548 C418,548 412,300 454,300" fill="none" stroke="#cd8f52" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-cd8f52)"/>
+<text x="456" y="412" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#5ec8f2" text-anchor="start" letter-spacing="0.4" opacity="1">ORCHESTRATION · daily task graph · 10:30 Europe/Madrid</text>
+<rect x="456" y="426" width="52.4" height="26" rx="13" fill="#cd8f52" fill-opacity=".12" stroke="#cd8f52" stroke-opacity=".6"/>
+<text x="482.2" y="443.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#cd8f52" text-anchor="middle" letter-spacing="0" opacity="1">LOAD</text>
+<path d="M510.4,439 L522.4,439" fill="none" stroke="rgba(236,231,248,.62)" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-gba(236,231,248,.62))"/>
+<rect x="524.4" y="426" width="98.0" height="26" rx="13" fill="#5ec8f2" fill-opacity=".12" stroke="#5ec8f2" stroke-opacity=".6"/>
+<text x="573.4" y="443.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#5ec8f2" text-anchor="middle" letter-spacing="0" opacity="1">FETCH_REPO</text>
+<path d="M624.4,439 L636.4,439" fill="none" stroke="rgba(236,231,248,.62)" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-gba(236,231,248,.62))"/>
+<rect x="638.4" y="426" width="98.0" height="26" rx="13" fill="#5ec8f2" fill-opacity=".12" stroke="#5ec8f2" stroke-opacity=".6"/>
+<text x="687.4" y="443.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#5ec8f2" text-anchor="middle" letter-spacing="0" opacity="1">DEPLOY_DBT</text>
+<path d="M738.4,439 L750.4,439" fill="none" stroke="rgba(236,231,248,.62)" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-gba(236,231,248,.62))"/>
+<rect x="752.4" y="426" width="90.39999999999999" height="26" rx="13" fill="#c9b8ff" fill-opacity=".12" stroke="#c9b8ff" stroke-opacity=".6"/>
+<text x="797.6" y="443.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#c9b8ff" text-anchor="middle" letter-spacing="0" opacity="1">BUILD_DBT</text>
+<path d="M844.8,439 L856.8,439" fill="none" stroke="rgba(236,231,248,.62)" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-gba(236,231,248,.62))"/>
+<rect x="858.8" y="426" width="98.0" height="26" rx="13" fill="#5fe3a1" fill-opacity=".12" stroke="#5fe3a1" stroke-opacity=".6"/>
+<text x="907.8" y="443.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#5fe3a1" text-anchor="middle" letter-spacing="0" opacity="1">EXPORT_WEB</text>
+<rect x="456" y="470" width="318" height="26" rx="13" fill="#ff8a73" fill-opacity=".12" stroke="#ff8a73" stroke-opacity=".6"/>
+<text x="615.0" y="487.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#ff8a73" text-anchor="middle" letter-spacing="0" opacity="1">NOTIFY_ON_PROBLEMS · finalizer → email</text>
+<text x="784" y="487" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">only if a task fails or no new data arrived</text>
+<rect x="456" y="520" width="340" height="98" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="456" y="520" width="4" height="98" rx="2" fill="#8a63f2"/>
+<text x="474" y="548" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">Integrations</text>
+<text x="474" y="572" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">S3 (IAM role, no keys) · GitHub (public)</text>
+<text x="474" y="591" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">email · key-pair login for local dbt</text>
+<rect x="820" y="520" width="326" height="98" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="820" y="520" width="4" height="98" rx="2" fill="#ffd23f"/>
+<text x="838" y="548" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">Tests are the gate</text>
+<text x="838" y="572" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">a failing dbt test stops the chain:</text>
+<text x="838" y="591" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">the web keeps yesterday’s data</text>
+<rect x="1224" y="222" width="312" height="110" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="1224" y="222" width="4" height="110" rx="2" fill="#5fe3a1"/>
+<text x="1242" y="250" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">S3 web bucket</text>
+<text x="1242" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">igb-fuel-prices-web/data/</text>
+<text x="1242" y="293" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">stations.json.gz · metadata.json.gz</text>
+<text x="1242" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">public read of data/ only</text>
+<rect x="1224" y="376" width="312" height="96" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="1224" y="376" width="4" height="96" rx="2" fill="#5fe3a1"/>
+<text x="1242" y="404" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">Vercel</text>
+<text x="1242" y="428" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">React + Vite + MapLibre</text>
+<text x="1242" y="447" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">/data/* rewritten to S3</text>
+<rect x="1224" y="516" width="312" height="102" rx="12" fill="#0d0919" stroke="rgba(236,231,248,.14)"/>
+<rect x="1224" y="516" width="4" height="102" rx="2" fill="#5ec8f2"/>
+<text x="1242" y="544" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#ece7f8" text-anchor="start" letter-spacing="0" opacity="1">gasolineras.igbdata.com</text>
+<text x="1242" y="568" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">cheapest station near you</text>
+<text x="1242" y="587" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">or along your route</text>
+<text x="1242" y="606" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">docs: gasolineras.docs.igbdata.com</text>
+<path d="M1146,300 L1222,278" fill="none" stroke="#5fe3a1" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-5fe3a1)"/>
+<text x="1184" y="252" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#5fe3a1" text-anchor="middle" letter-spacing="0" opacity="1">COPY INTO</text>
+<text x="1184" y="266" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#5fe3a1" text-anchor="middle" letter-spacing="0" opacity="1">@stage</text>
+<path d="M1380,332 L1380,374" fill="none" stroke="#5fe3a1" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-5fe3a1)"/>
+<text x="1410" y="358" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#5fe3a1" text-anchor="middle" letter-spacing="0" opacity="1">proxy</text>
+<path d="M1380,472 L1380,514" fill="none" stroke="#5ec8f2" stroke-width="1.8" stroke-opacity=".9" marker-end="url(#arr-5ec8f2)"/>
+<text x="1412" y="498" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#5ec8f2" text-anchor="middle" letter-spacing="0" opacity="1">HTTPS</text>
+<rect x="40" y="672" width="1520" height="120" rx="18" fill="url(#plate)" stroke="#8a63f2" stroke-opacity=".35"/>
+<circle cx="64" cy="700" r="6" fill="#c9b8ff"/>
+<text x="78" y="705" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="500" fill="#c9b8ff" text-anchor="start" letter-spacing="0.5" opacity="1">GITHUB · IgnacioGB1990/fuel-prices-pipeline</text>
+<text x="78" y="732" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">snowflake/ (SQL run once, 00 → 07) · dbt/ (models, macros, tests) · aws/ (policies) · app/ · docs/</text>
+<text x="78" y="756" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">git push is the deployment: Snowflake pulls main before every run, Vercel redeploys the app and the docs.</text>
+<path d="M800,672 L800,622" fill="none" stroke="#5ec8f2" stroke-width="1.8" stroke-opacity=".9" stroke-dasharray="5 5" marker-end="url(#arr-5ec8f2)"/>
+<text x="900" y="652" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#5ec8f2" text-anchor="middle" letter-spacing="0" opacity="1">FETCH_REPO · DEPLOY_DBT</text>
+<path d="M1460,672 L1460,620" fill="none" stroke="#5fe3a1" stroke-width="1.8" stroke-opacity=".9" stroke-dasharray="5 5" marker-end="url(#arr-5fe3a1)"/>
+<text x="1494" y="652" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#5fe3a1" text-anchor="middle" letter-spacing="0" opacity="1">deploy</text>
+<text x="48" y="836" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#c9b8ff" text-anchor="start" letter-spacing="0.6" opacity="1">A DAY IN THE PIPELINE · Madrid time</text>
+<line x1="60" y1="880" x2="1540" y2="880" stroke="rgba(236,231,248,.14)" stroke-width="2"/>
+<circle cx="68" cy="880" r="8" fill="#0f0a1e" stroke="#ff9900" stroke-width="3"/>
+<text x="86" y="873" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="500" fill="#ff9900" text-anchor="start" letter-spacing="0" opacity="1">06:00</text>
+<text x="86" y="900" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">Lambda writes today’s file</text>
+<circle cx="438" cy="880" r="8" fill="#0f0a1e" stroke="#5ec8f2" stroke-width="3"/>
+<text x="456" y="873" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="500" fill="#5ec8f2" text-anchor="start" letter-spacing="0" opacity="1">10:30</text>
+<text x="456" y="900" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">load · fetch code · dbt build</text>
+<circle cx="838" cy="880" r="8" fill="#0f0a1e" stroke="#5fe3a1" stroke-width="3"/>
+<text x="856" y="873" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="500" fill="#5fe3a1" text-anchor="start" letter-spacing="0" opacity="1">10:31</text>
+<text x="856" y="900" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">export the two web files</text>
+<circle cx="1188" cy="880" r="8" fill="#0f0a1e" stroke="#ffd23f" stroke-width="3"/>
+<text x="1206" y="873" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="500" fill="#ffd23f" text-anchor="start" letter-spacing="0" opacity="1">≈10:32</text>
+<text x="1206" y="900" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">the map shows today’s prices</text>
+<rect x="48" y="944" width="12" height="12" rx="3" fill="#c9b8ff"/>
+<text x="68" y="955" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">source</text>
+<rect x="145.2" y="944" width="12" height="12" rx="3" fill="#ff9900"/>
+<text x="165.2" y="955" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">AWS</text>
+<rect x="217.79999999999998" y="944" width="12" height="12" rx="3" fill="#cd8f52"/>
+<text x="237.79999999999998" y="955" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">bronze</text>
+<rect x="315.0" y="944" width="12" height="12" rx="3" fill="#d4d6e3"/>
+<text x="335.0" y="955" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">silver</text>
+<rect x="412.2" y="944" width="12" height="12" rx="3" fill="#ffd23f"/>
+<text x="432.2" y="955" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">gold</text>
+<rect x="493.0" y="944" width="12" height="12" rx="3" fill="#5fe3a1"/>
+<text x="513.0" y="955" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">serving</text>
+<rect x="598.4" y="944" width="12" height="12" rx="3" fill="#5ec8f2"/>
+<text x="618.4" y="955" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="rgba(236,231,248,.62)" text-anchor="start" letter-spacing="0" opacity="1">Snowflake</text>
+<text x="1552" y="955" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#c9b8ff" text-anchor="end" letter-spacing="0" opacity="1">gasolineras.docs.igbdata.com</text>
+</svg>

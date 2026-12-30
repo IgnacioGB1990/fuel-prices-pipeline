@@ -7,16 +7,7 @@ An end-to-end data engineering project: the daily fuel prices of ~12,000 Spanish
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    API[Geoportal API] --> L[AWS Lambda<br/>05:00 UTC]
-    L --> S3[(S3 data lake<br/>raw/)]
-    S3 --> B[Snowflake BRONZE<br/>COPY INTO]
-    B --> S[dbt SILVER<br/>clean, typed]
-    S --> G[dbt GOLD<br/>star schema, OBT, marts]
-    G --> W[(S3 web bucket<br/>data/*.json.gz)]
-    W --> V[Vercel<br/>React app]
-```
+![Architecture: Geoportal API → AWS Lambda → S3 → Snowflake (bronze, silver, gold with dbt) → S3 web bucket → Vercel](assets/architecture.svg)
 
 Every day at 10:30 (Madrid) a Snowflake task graph loads the new file, pulls this repo from GitHub, runs `dbt build` (models and tests) and writes the web documents to S3. A finalizer task emails me only if something failed or no new data arrived.
 
