@@ -358,3 +358,63 @@ button.primary:disabled { background: #9cc3ef; cursor: default; }
 
 .segmented.group-filter label { min-height: 48px; font-size: 13px; }
 .segmented.group-filter label small { font-size: 11px; color: var(--ink-2); font-weight: 400; }
+
+/* ---------- Phones: filters in a full-screen sheet, results first ---------- */
+.filters-sheet { display: contents; }
+.mobile-bar, .sheet-actions { display: none; }
+
+@media (max-width: 760px) {
+  .layout { display: block; background: var(--page); }
+  .content { padding: 0 12px 20px; }
+
+  /* Sticky bar with what is selected and the button that opens the filters */
+  .mobile-bar {
+    display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 20;
+    margin: 0 -12px 12px; padding: 10px 12px; background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .mobile-summary { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mobile-filters-btn {
+    flex: none; border: 1px solid #d6d6d6; background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .mobile-filters-btn.cta { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* The filter panel becomes a sheet over the whole screen */
+  .filters-sheet { display: none; }
+  .filters-sheet.open {
+    display: block; position: fixed; inset: 0; z-index: 1000; background: var(--surface);
+    overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  }
+  .filters-sheet .filters { position: static; height: auto; overflow: visible; border: none; padding: 16px 16px 96px; }
+  .filters-sheet .sheet-actions {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1001;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line);
+  }
+  .sheet-actions .primary { width: 100%; }
+  body.sheet-open { overflow: hidden; }
+
+  /* Header and KPIs, compact */
+  header { gap: 8px; }
+  h1 { font-size: 19px; }
+  .sub { display: none; }   /* the bar above already says fuel and place */
+  .fresh { font-size: 11px; padding: 3px 8px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .kpi { padding: 10px 12px; border-radius: 10px; }
+  .kpi b { font-size: 20px; }
+  .kpi b.kpi-range { font-size: 16px; line-height: 24px; }
+  .kpi span { font-size: 11px; }
+  .kpi small { display: none; }   /* keep the four numbers, so the map starts higher */
+
+  /* Map first and tall, then the top 10, then the price chart */
+  .grid { display: flex; flex-direction: column; gap: 12px; }
+  .side.split { display: contents; }
+  .map-card { order: 1; }
+  .list-card { order: 2; }
+  .side.split > .card:not(.list-card) { order: 3; }
+  .card { padding: 12px; border-radius: 10px; }
+  .trip-map { height: 62vh; min-height: 340px; }
+  .map-foot { gap: 8px; }
+  .map-foot .note { max-width: none; }
+  .cheapest.scroll { max-height: none; overflow: visible; margin-right: 0; padding-right: 0; }
+  footer { font-size: 11px; }
+}

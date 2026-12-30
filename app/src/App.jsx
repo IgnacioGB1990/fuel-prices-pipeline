@@ -79,6 +79,8 @@ export default function App() {
   const [route, setRoute] = useState(null);
   const [routeLoading, setRouteLoading] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
+  // Phones: the filters open as a full-screen sheet over the results
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const listRef = useRef(null);
 
   const fuel = fuelFor(product, grade);
@@ -196,6 +198,13 @@ export default function App() {
 
   // A new search clears the selected station
   useEffect(() => { setSelectedId(null); }, [origin, destination, fuel, radiusKm, detourKm, hideStale, brandGroup]);
+  useEffect(() => {
+    if (!filtersOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setFiltersOpen(false); };
+    document.addEventListener('keydown', onKey);
+    document.body.classList.add('sheet-open');
+    return () => { document.removeEventListener('keydown', onKey); document.body.classList.remove('sheet-open'); };
+  }, [filtersOpen]);
 
   // Bring the selected station into view inside the top 10 list (only the list scrolls, not the page)
   useEffect(() => {
@@ -235,7 +244,7 @@ export default function App() {
     [base, zoneOf, fuel]
   );
 
-  if (error) return <div className="state">No se pudieron cargar los datos ({error}). ¿Has ejecutado <code>scripts/export_gold.py</code>?</div>;
+  if (error) return <div className="state">No se pudieron cargar los datos ({error}). Prueba a recargar la página en unos minutos.</div>;
   if (!meta) return <div className="state">Cargando…</div>;
 
   const top3 = trip?.candidates.slice(0, 3) ?? [];
@@ -244,9 +253,19 @@ export default function App() {
   const selected = trip?.candidates.find((c) => c.s.id === selectedId) ?? null;
   const standing = selected ? priceStanding(trip.candidates, selected) : null;
   const toggleSelect = (id) => setSelectedId((cur) => (cur === id ? null : id));
+  const resultCount = origin ? (trip?.candidates.length ?? 0) : base.length;
+  const shortFuel = fuelLabel.match(/\(([^)]+)\)/)?.[1] ?? fuelLabel;   // "Gasolina normal (Gasolina 95)" -> "Gasolina 95"
+  const mobileSummary = userType === 'empresa'
+    ? 'Empresas'
+    : !origin
+      ? `${shortFuel} · sin ubicación`
+      : isRoute
+        ? `${origin.label} → ${destination.name} · ${shortFuel}`
+        : `${origin.label} · ${fmtKm(radiusKm)} · ${shortFuel}`;
 
   return (
     <div className="layout">
+      <div className={`filters-sheet ${filtersOpen ? 'open' : ''}`} role={filtersOpen ? 'dialog' : undefined} aria-modal={filtersOpen ? 'true' : undefined} aria-label="Filtros">
       <Filters
         userType={userType} setUserType={setUserType}
         product={product} setProduct={setProduct} grade={grade} setGrade={setGrade} fuelMedians={fuelMedians}
@@ -256,8 +275,21 @@ export default function App() {
         hideStale={hideStale} setHideStale={setHideStale}
         brandGroup={brandGroup} setBrandGroup={setBrandGroup} groupCounts={groupCounts}
       />
+        <div className="sheet-actions">
+          <button className="primary" onClick={() => { setFiltersOpen(false); window.scrollTo({ top: 0 }); }}>
+            {userType === 'empresa' ? 'Cerrar' : origin ? `Ver ${resultCount.toLocaleString('es-ES')} gasolineras` : 'Ver el mapa de España'}
+          </button>
+        </div>
+      </div>
 
       <div className="content">
+        {/* Phones only: what is selected, and a button that opens the filters */}
+        <div className="mobile-bar">
+          <span className="mobile-summary">{mobileSummary}</span>
+          <button className={`mobile-filters-btn ${!origin && userType === 'particular' ? 'cta' : ''}`} onClick={() => setFiltersOpen(true)}>
+            {!origin && userType === 'particular' ? '◎ Elige ubicación' : 'Filtros'}
+          </button>
+        </div>
         <header>
           <div>
             <h1>
@@ -277,7 +309,7 @@ export default function App() {
         {userType === 'empresa' && (
           <div className="card empty-hero">
             <h2>Próximamente</h2>
-            <p className="note">Aquí irá la vista para empresas. Mientras tanto, cambia a «Particular» en el panel de la izquierda.</p>
+            <p className="note">Aquí irá la vista para empresas. Mientras tanto, cambia a «Particular» en los filtros.</p>
           </div>
         )}
 
@@ -299,7 +331,7 @@ export default function App() {
                   <h2>Todos los precios de tu zona</h2>
                   <p className="note">Precio de cada gasolinera frente a la distancia a ti.</p>
                   <div className="empty-state scatter-empty">
-                    <span>Elige tu ubicación en el panel de la izquierda<br />y aquí verás todos los precios de tu zona.</span>
+                    <span>Elige tu ubicación en los filtros<br />y aquí verás todos los precios de tu zona.</span>
                   </div>
                 </div>
 

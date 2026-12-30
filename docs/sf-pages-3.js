@@ -213,7 +213,8 @@ window.sfPages["sf-web"] = {
 "items": [
 "Vercel → Add New → Project → Import <code>IgnacioGB1990/fuel-prices-pipeline</code>, <b>Root Directory <code>app</code></b>, framework Vite, no environment variables.",
 "Settings → Domains → add <code>gasolineras.igbdata.com</code> (Production, no redirect). If the DNS of <code>igbdata.com</code> is elsewhere, create the CNAME Vercel shows; in Cloudflare set it to \"DNS only\".",
-"From then on, every <code>git push</code> to <code>main</code> redeploys the app in a minute or two."
+"From then on, every <code>git push</code> to <code>main</code> redeploys the app in a minute or two.",
+"On phones (up to 760 px wide) the filters open as a full-screen sheet from a sticky top bar, and the results show the map first, then the top 10, then the price chart. Desktop keeps the filters on the left."
 ]
 },
 {
