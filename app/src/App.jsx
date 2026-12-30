@@ -254,6 +254,8 @@ export default function App() {
   const standing = selected ? priceStanding(trip.candidates, selected) : null;
   const toggleSelect = (id) => setSelectedId((cur) => (cur === id ? null : id));
   const resultCount = origin ? (trip?.candidates.length ?? 0) : base.length;
+  const brandNote = brandGroup !== 'all' ? ` · solo ${BRAND_GROUPS[brandGroup]}` : '';
+  const tripTitle = isRoute ? `De ${origin.label} a ${destination.name}` : origin ? `A menos de ${fmtKm(radiusKm)} de ${origin.label}` : '';
   const shortFuel = fuelLabel.match(/\(([^)]+)\)/)?.[1] ?? fuelLabel;   // "Gasolina normal (Gasolina 95)" -> "Gasolina 95"
   const mobileSummary = userType === 'empresa'
     ? 'Empresas'
@@ -290,21 +292,6 @@ export default function App() {
             {!origin && userType === 'particular' ? '◎ Elige ubicación' : 'Filtros'}
           </button>
         </div>
-        <header>
-          <div>
-            <h1>
-              {userType === 'empresa'
-                ? 'Empresas'
-                : !origin
-                  ? '¿Dónde repostar más barato?'
-                  : isRoute
-                    ? `De ${origin.label} a ${destination.name}`
-                    : `A menos de ${fmtKm(radiusKm)} de ${origin.label}`}
-            </h1>
-            <p className="sub">{fuelLabel}{brandGroup !== 'all' ? ` · solo ${BRAND_GROUPS[brandGroup]}` : ''} · precios oficiales del Geoportal del Ministerio · {base.length.toLocaleString('es-ES')} gasolineras con precio</p>
-          </div>
-          <span className="fresh">Precios del {fmtDate(meta.latest_date)}</span>
-        </header>
 
         {userType === 'empresa' && (
           <div className="card empty-hero">
@@ -319,8 +306,11 @@ export default function App() {
             <main className="grid start-grid">
               <div className="card map-card">
                 <div className="card-head">
-                  <h2>Todas las gasolineras de España · {fuelLabel}</h2>
-                  <p className="note">Cada punto, coloreado frente a la mediana de su zona fiscal (Canarias se compara con Canarias).</p>
+                  <div>
+                    <h2>Todas las gasolineras de España · {fuelLabel}</h2>
+                    <p className="note">Cada punto, coloreado frente a la mediana de su zona fiscal (Canarias se compara con Canarias){brandNote}.</p>
+                  </div>
+                  <span className="fresh">Precios del {fmtDate(meta.latest_date)}</span>
                 </div>
                 <StationMap stations={base} fuel={fuel} isShown={showAll} colorOf={colorOf} diffOf={diffOf} focusProvince="" />
                 <div className="map-foot"><Legend /></div>
@@ -398,7 +388,9 @@ export default function App() {
             <main className="grid">
               <div className="card map-card">
                 <div className="card-head">
-                  <h2>{isRoute ? 'Gasolineras en tu ruta' : 'Gasolineras a tu alrededor'}</h2>
+                  <div>
+                  <h2>{tripTitle}</h2>
+                  <p className="note fuel-line">{fuelLabel}{brandNote}</p>
                   <p className="note">
                     {routeLoading
                       ? 'Calculando la ruta…'
@@ -406,6 +398,8 @@ export default function App() {
                         ? `A menos de ${fmtKm(detourKm)} de la ruta${route?.approximate ? '. No se pudo calcular la ruta por carretera; se usa la línea recta (discontinua)' : ''}. Los números 1, 2 y 3 son las más baratas.`
                         : 'Los números 1, 2 y 3 son las más baratas dentro del círculo.'}
                   </p>
+                  </div>
+                  <span className="fresh">Precios del {fmtDate(meta.latest_date)}</span>
                 </div>
                 {trip && (!destination || route) && (
                   <TripMap

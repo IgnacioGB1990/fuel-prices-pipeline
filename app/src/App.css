@@ -100,8 +100,13 @@ header { display: flex; justify-content: space-between; align-items: flex-start;
 h1 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
 .sub { margin: 6px 0 0; color: var(--ink-2); font-size: 13px; }
 .fresh { font-size: 12px; color: #1f7a3d; background: #e8f5ec; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+/* The map card's head carries the page title (route or radius), the fuel and the data date */
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.card-head > div { min-width: 0; }
+.card-head .fuel-line { color: var(--ink); font-weight: 500; margin-bottom: 2px; }
 
-.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }   /* first thing on the page: no gap above */
 @media (max-width: 1200px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
 .kpi span { font-size: 12px; color: var(--ink-2); }
@@ -235,8 +240,8 @@ button.primary:disabled { background: #9cc3ef; cursor: default; }
 .legend-row { margin-top: 12px; font-size: 12px; }
 .legend-row b { color: var(--ink); }
 
-.start-grid { margin-top: 18px; }   /* start screen: same gap under the header as the KPIs */
-.empty-hero { margin-top: 18px; padding: 32px; text-align: center; }
+.start-grid { margin-top: 0; }
+.empty-hero { margin-top: 0; padding: 32px; text-align: center; }
 
 .kpi.highlight { border-color: #b6d5f8; background: #f5f9fe; }
 .kpi.highlight b { color: #1757ac; }
@@ -398,7 +403,8 @@ button.primary:disabled { background: #9cc3ef; cursor: default; }
   h1 { font-size: 19px; }
   .sub { display: none; }   /* the bar above already says fuel and place */
   .fresh { font-size: 11px; padding: 3px 8px; }
-  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .card-head { flex-direction: column-reverse; gap: 6px; }   /* date badge above the title, text full width */
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
   .kpi { padding: 10px 12px; border-radius: 10px; }
   .kpi b { font-size: 20px; }
   .kpi b.kpi-range { font-size: 16px; line-height: 24px; }
